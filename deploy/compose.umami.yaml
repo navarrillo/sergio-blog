@@ -1,7 +1,7 @@
 name: umami
 services:
   umami:
-    image: umami:3.4.1-node22.23.5
+    image: umami:3.4.1-node22.24.0
     build:
       context: ..
       dockerfile: deploy/Dockerfile.umami
