@@ -1,12 +1,13 @@
 # Preserve Umami and its dependencies; pin the Node 22 binary to the reviewed release.
 # Same Node major and Alpine 3.24 ABI as the pinned upstream image (pinned by digest).
 FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS patched-node
-FROM ghcr.io/umami-software/umami:3.4.1@sha256:e69d1a7932e9dab0fc523edc7be1f3a53f3c261f57856fc2167ae74a8fc022e8
+FROM ghcr.io/umami-software/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
 COPY --from=patched-node /usr/local/bin/node /usr/local/bin/node
 RUN test "$(node --version)" = "v22.24.0"
-# Upstream 3.4.1 ships curl/libcurl 8.22.0 (CVE-2026-92392) and OpenSSL 3.5.9-r0
-# (CVE-2026-88822, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692, CVE-2026-107496).
-# Upgrade them from Alpine 3.24 and fail the build below the floors. A minimum, not an
+# Umami 3.5.1 fixes the unauthenticated Reports API SQL injection (GHSA-vhf9-rcmp-v5fc,
+# GHSA-4c59-5rxv-66rp). Upstream may still ship curl/libcurl and OpenSSL below our floors
+# (CVE-2026-92392, CVE-2026-88822, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692,
+# CVE-2026-107496). Upgrade them from Alpine 3.24 and fail the build below the floors. A minimum, not an
 # exact revision, so the next Alpine patch still builds.
 # @prisma/config pins effect 3.20.0 (CVE-2026-121707). The image installs runtime
 # dependencies with pnpm and then copies the Next standalone tree into the same
