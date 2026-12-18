@@ -16,6 +16,9 @@ COPY --from=build --chown=1000:1000 /app/dist ./dist
 COPY --chown=1000:1000 package.json tsconfig.json ./
 COPY --chown=1000:1000 src/lib ./src/lib
 COPY --chown=1000:1000 bin ./bin
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade login passwd \
+ && rm -rf /var/lib/apt/lists/*
 USER 1000:1000
 EXPOSE 8080
 CMD ["node", "bin/server.mjs"]

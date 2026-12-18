@@ -15,7 +15,7 @@ RUN test "$(node --version)" = "v22.24.0"
 # dependencies, and put the standalone packages back. Return to the upstream runtime user.
 USER root
 RUN set -o pipefail \
- && apk upgrade --no-cache curl libcurl libcrypto3 libssl3 \
+ && apk upgrade --no-cache busybox busybox-binsh ssl_client curl libcurl libcrypto3 libssl3 \
  && apk list -I 2>/dev/null | awk ' \
       function older(v, min, i, a, b, va, vb, ra, rb) { \
         split(v, va, "-r"); split(min, vb, "-r"); \
